@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PesoFlow | Student Money Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="logo">
+      <div class="logo-icon">₱</div>
+      <div>
+        <h1>PesoFlow</h1>
+        <p>Student Money Tracker</p>
+      </div>
+    </div>
+    <div class="date" id="today"></div>
+  </header>
+
+  <section class="hero">
+    <p class="hero-label">💰 TOTAL AVAILABLE BALANCE</p>
+    <div class="balance" id="balance">₱0.00</div>
+    <div class="hero-bottom">
+      <p>Every peso counts. Save smart, spend wisely!</p>
+      <div class="hero-icon">💸</div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-top">
+        <small>TOTAL INCOME</small>
+        <span class="stat-icon income-bg">📈</span>
+      </div>
+      <h2 class="green" id="income">₱0.00</h2>
+    </div>
+
+    <div class="stat">
+      <div class="stat-top">
+        <small>TOTAL EXPENSES</small>
+        <span class="stat-icon expense-bg">🛍️</span>
+      </div>
+      <h2 class="red" id="expenses">₱0.00</h2>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>✨ Add Transaction</h2>
+      <p class="panel-description">Record your allowance or spending.</p>
+
+      <form id="transactionForm">
+        <label for="description">Description</label>
+        <input id="description" type="text"
+          placeholder="e.g. Lunch, Allowance" maxlength="60" required>
+
+        <label for="amount">Amount (₱)</label>
+        <input id="amount" type="number"
+          placeholder="Enter amount" min="0.01" step="0.01" required>
+
+        <label for="type">Transaction Type</label>
+        <select id="type">
+          <option value="income">💚 Income / Allowance</option>
+          <option value="expense">❤️ Expense / Spending</option>
+        </select>
+
+        <button class="primary" type="submit">＋ Add Transaction</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>🎯 Savings Goal</h2>
+      <p class="panel-description">Set a goal and track your progress.</p>
+
+      <label for="goal">Your savings target (₱)</label>
+      <input id="goal" type="number" min="1" step="0.01"
+        placeholder="e.g. 5000">
+
+      <div class="progress-wrap">
+        <div class="progress-info">
+          <span>Progress</span>
+          <strong class="gold" id="progressText">0%</strong>
+        </div>
+        <div class="progress">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <p class="goal-message" id="goalMessage">
+        Every little saving makes a difference!
+      </p>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>📊 Money Overview</h2>
+    <p class="panel-description">Compare your income and expenses.</p>
+
+    <div class="chart">
+      <div>
+        <div class="chart-row">
+          <span class="green">Income</span>
+          <div class="chart-track">
+            <div class="chart-bar in" id="incomeBar"></div>
+          </div>
+        </div>
+        <div class="chart-value" id="incomeChartValue">₱0.00</div>
+      </div>
+
+      <div>
+        <div class="chart-row">
+          <span class="red">Expenses</span>
+          <div class="chart-track">
+            <div class="chart-bar out" id="expenseBar"></div>
+          </div>
+        </div>
+        <div class="chart-value" id="expenseChartValue">₱0.00</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="transaction-header">
+      <div>
+        <h2>📜 Transaction History</h2>
+        <p class="panel-description">Your recorded money activities.</p>
+      </div>
+
+      <select id="filter">
+        <option value="all">All</option>
+        <option value="income">Income</option>
+        <option value="expense">Expenses</option>
+      </select>
+    </div>
+
+    <div class="transaction-list" id="transactionList"></div>
+
+    <button class="clear-btn" id="clearAll">
+      Clear All Transactions
+    </button>
+  </section>
+
+  <footer>
+    <p>💚 PesoFlow — Make every peso matter.</p>
+    <p>Your data is saved in this browser.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
